@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ZVG-Suche</title>
+<style>
+body{font:17px/1.5 Arial,sans-serif;max-width:520px;margin:0 auto;padding:24px 16px;color:#1d2733;background:#fff}
+h1{font-size:26px;margin:0 0 16px}
+input,button{font:inherit;min-height:44px;padding:0 14px;margin:0 8px 8px 0;border-radius:6px;border:1px solid #888}
+button{background:#1f5fa8;border-color:#1f5fa8;color:#fff;font-weight:bold}
+#m{color:#a11}
+</style>
+</head>
+<body>
+<h1>ZVG-Suche München</h1>
+<form id="f" method="post" action="https://www.zvg-portal.de/index.php?button=Suchen">
+<input type="hidden" name="ger_name" value=""><input type="hidden" name="order_by" value="2">
+<input type="hidden" name="land_abk" value="by"><input type="hidden" name="ger_id" value="D2601">
+<input type="hidden" name="az1"><input type="hidden" name="az2" value=""><input type="hidden" name="az3"><input type="hidden" name="az4">
+<input type="hidden" name="art" value=""><input type="hidden" name="obj" value="">
+<input type="hidden" name="str" value=""><input type="hidden" name="hnr" value=""><input type="hidden" name="plz" value="">
+<input type="hidden" name="ort" value=""><input type="hidden" name="ortsteil" value="">
+<input type="hidden" name="vtermin" value=""><input type="hidden" name="btermin" value="">
+<input id="az" aria-label="Aktenzeichen" placeholder="1520 K 0106/2025" autocomplete="off"><button>Suchen</button>
+</form>
+<p id="m" role="alert"></p>
+<script>
+const f = document.getElementById('f'), feld = document.getElementById('az');
+function fuelle(t) {
+  const m = /^\s*(\d+)[\sK-]+0*(\d+)\s*[\/-]\s*(\d{4})\s*$/i.exec(t);
+  if (m) { f.elements.az1.value = m[1]; f.elements.az3.value = m[2]; f.elements.az4.value = m[3]; }
+  return !!m;
+}
+f.onsubmit = e => {
+  if (fuelle(feld.value)) return;
+  e.preventDefault();
+  document.getElementById('m').textContent = 'Bitte so eingeben: 1520 K 0106/2025';
+};
+const az = new URLSearchParams(location.search).get('az');
+if (az) { feld.value = az; if (fuelle(az)) f.submit(); }
+</script>
+</body>
+</html>
